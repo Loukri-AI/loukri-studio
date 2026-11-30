@@ -1,6 +1,6 @@
 {
   "name": "reels",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Raw footage to finished reel: shot finding, beat sync, Edits app automation, Hyperframes game-HUD overlays, frame-by-frame verification, 4K delivery, captions and hashtags.",
   "author": { "name": "Loukri AI" }
 }

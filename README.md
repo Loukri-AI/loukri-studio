@@ -96,18 +96,34 @@ It checks your tools, confirms Edits is connected, installs Hyperframes, creates
 
 ## 🎬 Make your first reel
 
-1. **Make a folder** for the reel and drop your clips in:
-   ```text
-   ~/Movies/LoukriStudio/my-first-reel/input/clips/
-   ```
-2. **Ask Claude**:
+1. **Make a folder** for the reel: `/reels:new my-first-reel`. Finder opens `input/clips/`; drop your clips in.
+2. **Make it**: `/reels:make my-first-reel upbeat song, slow-mo on the best moment`, or just ask in your own words:
    ```text
    Make a 15-second reel from ~/Movies/LoukriStudio/my-first-reel.
    Upbeat song from the Edits library, slow-mo on the best moment.
    ```
 3. Claude shows you a **cut plan** (clip, seconds, beat) and builds it in Edits.
 4. You get a **preview**. Say what to change ("hold the last shot longer", "the text covers my face") and it fixes it.
-5. The 4K master and your post land in `output/`. Post it **from Edits**, so the song stays linked.
+5. Run `/reels:deliver my-first-reel` for the 4K master, then `/reels:post my-first-reel` for the caption and hashtags.
+   Post it **from Edits**, so the song stays linked.
+
+---
+
+## ⌨️ Slash commands
+
+Every step is one command. You can also just describe what you want, and the `reels` skill takes over.
+
+| Command | What it does | Example |
+|---|---|---|
+| `/reels:start` | One-time setup: tools, Edits connection, folders, your style | `/reels:start` |
+| `/reels:new` | Creates a reel folder (`input/` `work/` `output/`) and a brief, and opens it in Finder | `/reels:new beach-day` |
+| `/reels:make` | Clips → cut plan → edit in Edits → checked preview | `/reels:make beach-day slow-mo on the jump` |
+| `/reels:hud` | Adds the Hyperframes game HUD on top, in 4K | `/reels:hud beach-day LEVEL 25, name SAM` |
+| `/reels:check` | Frame-by-frame check: audio, text, faces, flashes, beat | `/reels:check beach-day` |
+| `/reels:deliver` | 4K master + phone preview (+ iCloud copy) | `/reels:deliver beach-day` |
+| `/reels:post` | Instagram post: 3 captions, **5 hashtags researched live**, cover frame, who to tag, checklist | `/reels:post beach-day travel` |
+
+A typical run: `/reels:new` → drop clips → `/reels:make` → tweak by chatting → `/reels:hud` (optional) → `/reels:deliver` → `/reels:post`.
 
 ---
 
@@ -192,7 +208,7 @@ More in [`examples/level-up-demo`](examples/level-up-demo/README.md).
 ```text
 .claude-plugin/marketplace.json       the Loukri AI Studio marketplace
 plugins/reels/                        🎬 Reels division
-├── commands/start.md                 /reels:start onboarding
+├── commands/                         /reels:start · new · make · hud · check · deliver · post
 └── skills/reels/
     ├── SKILL.md                      the workflow Claude follows
     ├── references/
