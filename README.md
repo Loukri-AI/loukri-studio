@@ -127,6 +127,181 @@ A typical run: `/reels:new` → drop clips → `/reels:make` → tweak by chatti
 
 ---
 
+## 📖 Every skill, explained
+
+### 🧠 The `reels` skill (works without any command)
+
+This is the editor behind every command. It holds the workflow, the taste rules, the Edits recipes, the Hyperframes layout rules and the posting rules. Claude loads it **automatically** whenever you talk about a reel, so plain English works too:
+
+```text
+Make a 20-second reel from ~/Movies/LoukriStudio/goa-trip, beat-synced, no text on faces.
+Cut the boring parts out of this clip and make it punchy.
+Add a level-up game HUD to my reel, name SAM, level 24 to 25.
+```
+
+The rules it follows on every reel:
+- **Only the action.** No standing, waiting or talking shots.
+- **Cuts on the beat**, with a slow-mo hold on the big moment.
+- **Text stays off faces and bodies**: one font, one colour, one line.
+- **Never alters faces with AI**, and doesn't spend paid AI credits unless you ask.
+- **Checks before you see anything**: audio present, no flash frames, no cropped feet.
+- **4K master** at the end.
+
+The commands below are shortcuts into this skill, one per step.
+
+<details open>
+<summary><b>⚙️ <code>/reels:start</code>: one-time setup</b></summary>
+
+**When:** the first time, on each Mac.
+**What it does:**
+- Checks FFmpeg, Node 22.19+ and Python, giving one install command for anything missing.
+- Checks the Edits app is installed (with the download link if not) and connected to Claude.
+- Checks Hyperframes works.
+- Creates `~/Movies/LoukriStudio/`.
+- Asks 3 quick taste questions (who's in your reels, what to avoid, where you post) and remembers the answers.
+- Walks you through a 15-second first reel.
+
+**You get:** a ✅/❌ checklist with the fix for every ❌.
+
+```text
+/reels:start
+```
+</details>
+
+<details open>
+<summary><b>📁 <code>/reels:new &lt;name&gt;</code>: start a reel</b></summary>
+
+**When:** every new reel.
+**What it does:** creates the folder below and opens `clips/` in Finder so you can drop your phone videos and photos in.
+```
+~/Movies/LoukriStudio/beach-day/
+├── input/clips/     ← your videos and photos
+├── input/brief.md   ← optional: song, names, theme, must-include, avoid, length
+├── work/            ← Claude's working files
+└── output/          ← finished reel, preview, post
+```
+**Examples:**
+```text
+/reels:new beach-day
+/reels:new sams-birthday
+/reels:new cafe-launch-promo
+```
+</details>
+
+<details open>
+<summary><b>🎬 <code>/reels:make &lt;name&gt; [direction]</code>: edit the reel</b></summary>
+
+**When:** your clips are in the folder.
+**What it does:**
+1. Watches every clip.
+2. Finds the song's beats and drops.
+3. Shows you a **cut plan** (which clip, which seconds, which beat) and waits for your OK.
+4. Builds the project in Edits, checks it, and gives you `output/<name>_preview.mp4`.
+
+Then you tweak it by just chatting.
+
+**Examples:**
+```text
+/reels:make beach-day
+/reels:make beach-day upbeat song, slow-mo when she jumps into the water
+/reels:make sams-birthday 30 seconds, end on the candle blow, Hall of Fame by The Script
+/reels:make cafe-launch-promo fast cuts, show the coffee pour first, no people's faces
+```
+**Then fix by chatting:** "hold the last shot longer", "swap clip 3 for the sunset", "the text covers my face".
+</details>
+
+<details open>
+<summary><b>🎮 <code>/reels:hud &lt;name&gt; [text]</code>: add the game HUD</b></summary>
+
+**When:** you want the "Level up" game look: a top bar with name and level, item cards that pop as each thing happens, an unlock burst and an end player card.
+**What it does:**
+- Fills in the 4K Hyperframes template from your words and lines it up with your clip timings.
+- Renders it as a transparent overlay and puts it on top in Edits.
+- Exports a checked preview.
+
+**Examples:**
+```text
+/reels:hud beach-day LEVEL 25, name SAM, items: sunglasses, surfboard, sunscreen
+/reels:hud sams-birthday level 8 to 9, end title "LEVEL 9 UNLOCKED"
+/reels:hud gym-day name MAYA, items: shoes, gloves, protein shake, end card stats PR 80kg
+```
+</details>
+
+<details open>
+<summary><b>🔍 <code>/reels:check &lt;name or file&gt;</code>: quality check</b></summary>
+
+**When:** before you share anything. `/reels:make` and `/reels:deliver` run it for you.
+**What it does:** takes snapshots at every cut and the big moment, then checks each one:
+- the sound is there
+- 4K size
+- no white or black flash frames
+- text on one line and off faces
+- the big moment lands on the beat
+- no cropped faces or feet
+
+**You get:** pass or fail per item, each failure with the second it happens and the fix. Then it offers to apply the fixes.
+
+```text
+/reels:check beach-day
+/reels:check ~/Downloads/my_old_reel.mp4
+```
+</details>
+
+<details open>
+<summary><b>📦 <code>/reels:deliver &lt;name&gt; [icloud-folder]</code>: final export</b></summary>
+
+**When:** you're happy with the preview.
+**What it does:**
+1. Exports the **4K master** (2160×3840, 60 fps, high quality).
+2. Checks it.
+3. Makes a small phone preview.
+4. Optionally copies both to iCloud Drive so they're on your phone.
+
+**Examples:**
+```text
+/reels:deliver beach-day
+/reels:deliver sams-birthday Reels/2026
+```
+**You get:** `output/beach-day_4K.mp4` and `output/beach-day_preview.mp4`.
+</details>
+
+<details open>
+<summary><b>📣 <code>/reels:post &lt;name&gt; [niche]</code>: the Instagram post</b></summary>
+
+**When:** the reel is done and you're ready to post.
+**What it does:**
+- **Watches the reel** to find the hook, the big moment and the song.
+- **Researches hashtags live** on the web for your niche this month, and picks **exactly 5**, which is Instagram's limit now. It tells you which came from research.
+- **Writes 3 captions** (warm, playful, punchy), each ending with a comment prompt.
+- **Saves the best frame** as `cover.jpg`.
+- **Suggests who to tag**: brands on screen, the song's artist, a venue or coach, plus one collab account to reach their followers.
+- **Gives you a posting checklist:** post from Edits so the song stays linked, the best time to post, Stories, replying in the first hour.
+- **Writes 8–10 tags** for TikTok and YouTube Shorts.
+
+**Examples:**
+```text
+/reels:post beach-day travel
+/reels:post sams-birthday kids birthday party
+/reels:post cafe-launch-promo hyderabad cafe
+```
+**You get:** `output/post.md` (also printed, ready to copy) and `output/cover.jpg`:
+```markdown
+## Captions
+1. Salt water, zero plans 🌊 Where should we go next?
+2. ...
+## Hashtags (Instagram, 5)
+#goatravel #beachreels #indiatravel #weekendvibes #reels
+## Cover
+output/cover.jpg (frame at 0:07.4, the jump)
+## Tag & collab
+@goatourism · collab: @friend_handle
+## Checklist
+...
+```
+</details>
+
+---
+
 ## 🆚 Edits only vs Edits + Hyperframes
 
 <p align="center"><img src="assets/compare.png" alt="Same project with and without the Hyperframes overlay" width="100%" /></p>
