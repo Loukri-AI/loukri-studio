@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rajdhani:wght@700&display=block" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --gold: #FFD60A; --ink: #0b0b10; --glass: rgba(10, 10, 20, 0.62); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; font-family: "Bungee", sans-serif; }
+      #stage { position: absolute; top: 0; left: 0; width: 1080px; height: 1920px; }
+      #bg { position: absolute; inset: 0; overflow: hidden; }
+      #bg .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+      .sc0 { background: radial-gradient(900px 900px at 30% 30%, #5b2a86 0%, #1a0f2e 60%, #0b0712 100%); }
+      .sc1 { background: radial-gradient(900px 900px at 70% 40%, #b0172a 0%, #3b0a14 55%, #0d0507 100%); }
+      .sc2 { background: radial-gradient(700px 700px at 50% 55%, #ff9f1a 0%, #7a2e00 40%, #120700 85%); }
+      .sc3 { background: linear-gradient(180deg, #050814 0%, #0f1d4a 45%, #1d4fa8 100%); }
+      .scene .lbl { position: absolute; top: 760px; width: 100%; text-align: center; font: 400 54px/1.15 "Bungee", sans-serif;
+                    color: rgba(255,255,255,0.20); letter-spacing: .04em; }
+      .scene .lbl span { font-size: 86px; color: rgba(255,255,255,0.34); }
+      .scene .file { position: absolute; bottom: 160px; width: 100%; text-align: center; font: 700 34px "Rajdhani", sans-serif;
+                     color: rgba(255,255,255,0.45); letter-spacing: .12em; }
+      .court { position: absolute; left: 140px; right: 140px; top: 1120px; height: 640px; border: 6px solid rgba(255,255,255,0.35);
+               transform: perspective(900px) rotateX(55deg); }
+      .court::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 6px solid rgba(255,255,255,0.35); }
+      #big { position: absolute; top: 430px; width: 100%; text-align: center; color: var(--gold); font-size: 150px; opacity: 0; }
+      .outline { text-shadow: 0 0 2px #000, 3px 3px 0 #000, -3px 3px 0 #000, 3px -3px 0 #000, -3px -3px 0 #000; }
+
+      /* top HUD */
+      #hud { position: absolute; top: 56px; left: 40px; right: 40px; height: 170px; border-radius: 28px;
+             background: var(--glass); border: 3px solid rgba(255, 214, 10, 0.55); padding: 20px 28px; }
+      #p1 { font-family: "Rajdhani", sans-serif; color: #fff; font-size: 30px; letter-spacing: 0.18em; opacity: 0.85; }
+      #name { color: var(--gold); font-size: 54px; line-height: 1.05; }
+      #lv { position: absolute; top: 22px; right: 26px; width: 150px; height: 82px; border-radius: 18px;
+            background: var(--gold); color: var(--ink); font-size: 46px; display: flex; align-items: center; justify-content: center; }
+      #xp { position: absolute; left: 28px; right: 28px; bottom: 22px; display: flex; gap: 10px; }
+      .seg { flex: 1; height: 22px; border-radius: 6px; background: rgba(255, 255, 255, 0.16); }
+      .seg i { display: block; height: 100%; width: 100%; border-radius: 6px; background: var(--gold);
+               box-shadow: 0 0 18px var(--gold); transform-origin: left center; transform: scaleX(0); }
+
+      /* item popups */
+      .pop { position: absolute; top: 248px; left: 170px; right: 170px; height: 84px; border-radius: 42px;
+             background: var(--glass); border: 3px solid var(--gold); display: flex; align-items: center; padding: 0 34px;
+             gap: 18px; opacity: 0; padding: 0 22px; }
+      .pop .ic { width: 60px; height: 60px; border-radius: 30px; background: var(--gold); display: flex;
+                 align-items: center; justify-content: center; font-size: 34px; flex: none; }
+      .pop .t1 { color: #fff; font-size: 28px; line-height: 1.1; }
+      .pop .t2 { font-family: "Rajdhani", sans-serif; color: var(--gold); font-size: 26px; letter-spacing: 0.08em; line-height: 1; }
+
+      /* inventory */
+      #inv { position: absolute; bottom: 70px; left: 0; right: 0; display: flex; justify-content: center; gap: 22px; }
+      .slot { width: 138px; height: 138px; border-radius: 26px; background: var(--glass);
+              border: 3px solid rgba(255, 255, 255, 0.35); display: flex; align-items: center; justify-content: center; font-size: 72px; }
+      .slot span { transform: scale(0); display: inline-block; }
+
+      /* moments */
+      #wish { position: absolute; top: 262px; width: 100%; text-align: center; color: #fff; font-size: 44px; opacity: 0; }
+      #wish b { color: var(--gold); font-weight: normal; }
+      #lvup { position: absolute; top: 250px; width: 100%; text-align: center; color: var(--gold); font-size: 84px; opacity: 0;
+              filter: drop-shadow(0 0 30px rgba(255, 214, 10, 0.8)); }
+      .cf { position: absolute; top: -40px; width: 16px; height: 26px; border-radius: 3px; opacity: 0; }
+
+      /* end card */
+      #hb { position: absolute; top: 130px; width: 100%; text-align: center; color: var(--gold); font-size: 60px; opacity: 0; }
+      #card { position: absolute; left: 70px; right: 70px; bottom: 80px; border-radius: 34px; background: var(--glass);
+              border: 3px solid var(--gold); padding: 30px 40px 36px; opacity: 0; }
+      #card .nm { color: var(--gold); font-size: 70px; line-height: 1; }
+      #card .cls { font-family: "Rajdhani", sans-serif; color: #fff; font-size: 36px; letter-spacing: 0.12em; margin: 8px 0 22px; }
+      .stat { display: flex; align-items: center; gap: 22px; margin-top: 14px; }
+      .stat .k { width: 190px; color: #fff; font-size: 34px; }
+      .stat .bar { flex: 1; height: 26px; border-radius: 13px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
+      .stat .bar i { display: block; height: 100%; width: 100%; background: var(--gold); transform-origin: left; transform: scaleX(0); }
+      .stat .v { width: 120px; text-align: right; color: var(--gold); font-size: 32px; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="12" data-track-index="0">
+        <div id="s0" class="scene sc0"><div class="file">01_intro.MOV</div><div class="lbl">YOUR CLIP<br><span>THE INTRO</span></div></div>
+        <div id="s1" class="scene sc1"><div class="file">02_gear_up.MOV</div><div class="lbl">YOUR CLIP<br><span>GEARING UP</span></div></div>
+        <div id="s2" class="scene sc2"><div class="file">freeze.jpg</div><div class="lbl">YOUR CLIP<br><span>THE BIG MOMENT</span></div></div>
+        <div id="s3" class="scene sc3"><div class="court"></div><div class="file">finale.mp4</div><div class="lbl">YOUR CLIP<br><span>THE FINALE</span></div></div>
+        <div id="big" class="outline">LEVEL 9</div>
+      </div>
+      <div id="stage" class="clip" data-start="0" data-duration="12" data-track-index="1">
+        <div id="hud">
+          <div id="p1">PLAYER 1</div>
+          <div id="name"></div>
+          <div id="lv"><span id="lvFrom"></span><span id="lvTo" style="position:absolute;opacity:0"></span></div>
+          <div id="xp"></div>
+        </div>
+        <div id="pops"></div>
+
+        <div id="wish" class="outline"></div>
+        <div id="lvup" class="outline">LEVEL UP!</div>
+        <div id="confetti"></div>
+
+        <div id="hb" class="outline"></div>
+        <div id="card">
+          <div class="nm"></div>
+          <div class="cls"></div>
+          <div id="stats"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // ---- CONFIG: everything that changes per reel lives here ----------------------------
+      // Timings come from build_level_up.py's timing.json (seconds on the Edits timeline).
+      // Demo: four code-drawn placeholder scenes stand in for your clips. No media files needed.
+      const CONFIG = {
+        name: "ALEX",
+        levelFrom: "LV 8", levelTo: "LV 9",
+        items: [  // popup: false keeps the screen clear (e.g. the candle moment)
+          { icon: "🕶️", label: "SHADES EQUIPPED", stat: "+15 STYLE" },
+          { icon: "💧", label: "HYDRATION ON", stat: "+15 ENERGY" },
+          { icon: "💪", label: "RACKET EQUIPPED", stat: "+15 POWER" },
+          { icon: "🎾", label: "BALL READY", stat: "+15 SKILL" },
+          { icon: "🕯️", label: "CANDLE LIT", stat: "+15 MAGIC", popup: false },
+        ],
+        wish: 'SPECIAL MOVE: <b>MAKE A WISH</b>',
+        endTitle: "HAPPY BIRTHDAY, ALEX 🎂",
+        cardName: "ALEX", cardClass: "LEVEL 9 · TENNIS",
+        stats: ["SERVE", "POWER", "STYLE"],
+        popHold: 0.7,   // seconds each item card stays up (short demo)
+        t: { equipped: [2.4, 3.2, 4.0, 4.6, 5.0], blow: 5.2, freeze: 5.9, unlock: 6.6,
+             out: 7.3, hudOut: 8.5, endCard: 9.0, end: 12 },
+      };
+      // ------------------------------------------------------------------------------------
+      const $ = (q) => document.querySelector(q);
+      $("#name").textContent = CONFIG.name;
+      $("#lvFrom").textContent = CONFIG.levelFrom; $("#lvTo").textContent = CONFIG.levelTo;
+      $("#xp").innerHTML = '<div class="seg"><i></i></div>'.repeat(CONFIG.items.length + 1);
+      $("#pops").innerHTML = CONFIG.items.map((it, k) => `<div class="pop" id="pop${k}"><div class="ic">${it.icon}</div>` +
+        `<div><div class="t1">${it.label}</div><div class="t2">${it.stat}</div></div></div>`).join("");
+      $("#wish").innerHTML = CONFIG.wish; $("#hb").textContent = CONFIG.endTitle;
+      $("#card .nm").textContent = CONFIG.cardName; $("#card .cls").textContent = CONFIG.cardClass;
+      $("#stats").innerHTML = CONFIG.stats.map((k) => `<div class="stat"><div class="k">${k}</div><div class="bar"><i></i></div><div class="v">MAX</div></div>`).join("");
+      const EQUIP = CONFIG.t.equipped, HOLD = CONFIG.popHold || 1.55;
+      const { blow: BLOW, freeze: FREEZE, unlock: UNLOCK, out: OUT, hudOut: HUD_OUT, endCard: END } = CONFIG.t;
+
+      // deterministic confetti
+      const colors = ["#FFD60A", "#FF4D6D", "#4CC9F0", "#ffffff", "#80ED99"];
+      const box = document.getElementById("confetti");
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 50; i++) {
+        const c = document.createElement("div");
+        c.className = "cf"; const r = rnd(); c.style.left = Math.round(r < 0.5 ? r * 2 * 230 : 830 + (r - 0.5) * 2 * 230) + "px"; c.style.background = colors[i % colors.length];
+        c.dataset.delay = (rnd() * 0.9).toFixed(3); c.dataset.drift = Math.round((rnd() - 0.5) * 90); c.dataset.rot = Math.round(rnd() * 720);
+        box.appendChild(c);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#hud", { y: -260 }, { y: 0, duration: 0.6, ease: "back.out(1.6)" }, 0.15);
+      const segs = gsap.utils.toArray("#xp .seg i");
+      EQUIP.forEach((t, k) => {
+        if (CONFIG.items[k].popup === false) { tl.to(segs[k], { scaleX: 1, duration: 0.35, ease: "power2.out" }, t); return; }
+        tl.to(segs[k], { scaleX: 1, duration: 0.35, ease: "power2.out" }, t)
+          .fromTo(`#pop${k}`, { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.7)" }, t)
+          .to(`#pop${k}`, { y: -30, opacity: 0, duration: 0.25, ease: "power2.in" }, t + HOLD);
+      });
+      tl.to(segs[EQUIP.length], { scaleX: 1, duration: 0.35, ease: "power2.out" }, BLOW);
+
+      tl.fromTo("#wish", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, FREEZE)
+        .to("#wish", { opacity: 0, duration: 0.15 }, UNLOCK - 0.05);
+
+      tl.fromTo("#lvup", { opacity: 0, scale: 3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, OUT)
+        .to("#lvup", { scale: 1.08, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, OUT + 0.4)
+        .to("#lvup", { opacity: 0, y: -30, duration: 0.35 }, OUT + 2.4)
+        .to("#lv", { scale: 1.35, duration: 0.15, ease: "power2.out" }, UNLOCK)
+        .set("#lvFrom", { opacity: 0 }, UNLOCK + 0.08)
+        .set("#lvTo", { opacity: 1 }, UNLOCK + 0.08)
+        .to("#lv", { scale: 1, duration: 0.35, ease: "back.out(3)" }, UNLOCK + 0.15)
+        .fromTo("#hud", { boxShadow: "0 0 0 rgba(255,214,10,0)" }, { boxShadow: "0 0 60px rgba(255,214,10,0.9)", duration: 0.3, yoyo: true, repeat: 1 }, OUT);
+
+      document.querySelectorAll(".cf").forEach((c) => {
+        const d = OUT + parseFloat(c.dataset.delay);
+        tl.set(c, { opacity: 1 }, d)
+          .fromTo(c, { y: 0, x: 0, rotation: 0 }, { y: 2000, x: +c.dataset.drift, rotation: +c.dataset.rot, duration: 2.6, ease: "power1.in" }, d)
+          .set(c, { opacity: 0 }, d + 2.6);
+      });
+
+      tl.to("#hud", { opacity: 0, y: -200, duration: 0.4, ease: "power2.in" }, HUD_OUT);
+
+      tl.fromTo("#hb", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(2)" }, END)
+        .fromTo("#card", { opacity: 0, y: 260 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.4)" }, END + 0.3);
+      gsap.utils.toArray(".stat").forEach((s, k) => {
+        tl.to(s.querySelector("i"), { scaleX: 1, duration: 0.7, ease: "power3.out" }, END + 0.9 + k * 0.35)
+          .to(s.querySelector(".v"), { opacity: 1, duration: 0.2 }, END + 1.5 + k * 0.35);
+      });
+
+      // demo background: the scenes Edits would normally cut, with a slow push on each
+      const SC = [[0, 2.3], [2.3, 5.0], [5.0, 8.6], [8.6, 12]];
+      SC.forEach(([a, b], k) => {
+        tl.set(`#s${k}`, { opacity: 1 }, a).fromTo(`#s${k}`, { scale: 1.0 }, { scale: 1.08, duration: b - a, ease: "none" }, a);
+        if (k < 3) tl.set(`#s${k}`, { opacity: 0 }, b);
+      });
+      tl.fromTo("#big", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, UNLOCK)
+        .to("#big", { opacity: 0, duration: 0.3 }, 8.5);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

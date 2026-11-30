@@ -1,0 +1,16 @@
+{
+  "name": "loukri-studio",
+  "owner": {
+    "name": "Loukri AI"
+  },
+  "metadata": {
+    "description": "Loukri Studio: Claude Code plugins for content production. Division 1: Reels (raw footage to finished short-form video)."
+  },
+  "plugins": [
+    {
+      "name": "reels",
+      "source": "./plugins/reels",
+      "description": "Turn raw phone footage into beat-synced, checked short-form reels with Claude: Edits app automation, Hyperframes overlays, FFmpeg verification."
+    }
+  ]
+}

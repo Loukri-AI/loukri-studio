@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;700&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1600px; height: 420px; background: #0d0d12; color: #f4f1ea; font-family: Inter, sans-serif; padding: 50px 50px; }
+  h2 { font: 400 30px Bungee, sans-serif; color: #ffd60a; margin-bottom: 30px; }
+  .row { display: flex; align-items: stretch; gap: 0; }
+  .step { flex: 1; background: #17171f; border: 2px solid #2b2b35; border-radius: 22px; padding: 22px 18px; position: relative; }
+  .step b { font: 400 34px Bungee, sans-serif; color: #ffd60a; display: block; }
+  .step h3 { font-size: 22px; margin: 8px 0 6px; }
+  .step p { font-size: 16px; color: #a9a4b3; line-height: 1.35; }
+  .tool { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 700; letter-spacing: .08em; padding: 5px 9px; border-radius: 8px; background: rgba(255,214,10,.12); color: #ffd60a; }
+  .tool.red { background: rgba(225,29,46,.14); color: #ff6b75; }
+  .arrow { width: 34px; display: flex; align-items: center; justify-content: center; color: #ffd60a; font-size: 30px; }
+</style></head><body>
+<h2>How a reel gets made</h2>
+<div class="row">
+  <div class="step"><b>1</b><h3>Brief</h3><p>Clips, song, reference reel, name</p><span class="tool red">CLAUDE</span></div><div class="arrow">›</div>
+  <div class="step"><b>2</b><h3>Survey</h3><p>Frame strips + talking scan per clip</p><span class="tool">FFMPEG</span></div><div class="arrow">›</div>
+  <div class="step"><b>3</b><h3>Map song</h3><p>Find the hit for the big moment</p><span class="tool">EDITS + FFMPEG</span></div><div class="arrow">›</div>
+  <div class="step"><b>4</b><h3>Build</h3><p>Cuts, slow-mo, cutouts, music, SFX</p><span class="tool">EDITS APP</span></div><div class="arrow">›</div>
+  <div class="step"><b>5</b><h3>Overlay</h3><p>Game HUD, cards, end card in 4K</p><span class="tool">HYPERFRAMES</span></div><div class="arrow">›</div>
+  <div class="step"><b>6</b><h3>Verify</h3><p>Contact sheets, audio check</p><span class="tool">FFMPEG</span></div><div class="arrow">›</div>
+  <div class="step"><b>7</b><h3>Deliver</h3><p>4K master, preview, the post</p><span class="tool red">CLAUDE</span></div>
+</div>
+</body></html>

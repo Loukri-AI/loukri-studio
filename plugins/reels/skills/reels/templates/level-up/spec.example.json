@@ -1,0 +1,35 @@
+{
+  "project_name": "Alex - Level 9 Unlocked",
+  "unlock_at": 20.0,
+  "freeze_lead": 0.8,
+  "hold_speed": 0.5,
+  "song": { "id": "1607998330300516", "title": "Hall of Fame - The Script", "start": 1.5 },
+  "intro": { "file": "/Users/YOU/Movies/MyShoot/01_intro.MOV", "in": 0.0 },
+  "items": [
+    { "label": "SHADES EQUIPPED", "stat": "+15 STYLE", "icon": "🕶️", "file": "/Users/YOU/Movies/MyShoot/02_gear_up.MOV", "action_in": 1.30, "hold_in": 4.00, "hold_out": 4.60, "transition": "transition_zoom_in" },
+    { "label": "HYDRATION ON", "stat": "+15 ENERGY", "icon": "💧", "file": "/Users/YOU/Movies/MyShoot/02_gear_up.MOV", "action_in": 7.05, "hold_in": 8.20, "hold_out": 8.80, "transition": "transition_shake_zoom" },
+    { "label": "RACKET EQUIPPED", "stat": "+15 POWER", "icon": "💪", "file": "/Users/YOU/Movies/MyShoot/02_gear_up.MOV", "action_in": 11.90, "hold_in": 13.60, "hold_out": 14.20, "transition": "transition_zoom_in" },
+    { "label": "BALL READY", "stat": "+15 SKILL", "icon": "🎾", "file": "/Users/YOU/Movies/MyShoot/02_gear_up.MOV", "action_in": 18.45, "hold_in": 20.30, "hold_out": 20.90, "transition": "transition_zoom_bounce" },
+    { "label": "CANDLE LIT", "stat": "+15 MAGIC", "icon": "🕯️", "file": "/Users/YOU/Movies/MyShoot/03_candle_lit.MOV", "action_in": 0.60, "hold_in": 1.70, "hold_out": 2.30, "transition": "transition_shake_zoom" }
+  ],
+  "blow": { "file": "/Users/YOU/Movies/MyShoot/04_blow_and_pose.MOV", "in": 0.0, "out": 0.875, "speed": 0.4 },
+  "freeze": { "file": "/Users/YOU/Movies/MyShoot/freeze.jpg", "after_unlock": 1.6, "word": "LEVEL 9", "y": 0.255, "size": 66 },
+  "after": [
+    { "file": "/Users/YOU/Movies/MyShoot/04_blow_and_pose.MOV", "in": 0.875, "out": 1.60 },
+    { "file": "/Users/YOU/Movies/MyShoot/04_blow_and_pose.MOV", "in": 5.75, "out": 7.90, "speed": 0.75, "effect": "video_sparkle", "transition": "transition_zoom_in" }
+  ],
+  "finale": { "file": "/Users/YOU/Movies/MyShoot/finale.mp4", "in": 2.5, "out": 5.04, "speed": 0.6 },
+  "sfx": {
+    "step": "1475414710349897",
+    "freeze": "1178693137096307",
+    "unlock_boom": "1333431328486613",
+    "unlock_chime": "3488001794692343",
+    "finale": "1408799140870375"
+  },
+  "font": "InstagramPoster-Black",
+  "color": "#FFD60A",
+  "overlay": "/Users/YOU/Movies/MyShoot/hud_4k.mov",
+  "export": "/Users/YOU/Movies/MyShoot/Alex_Level9_4K.mp4",
+  "resolution": "4K",
+  "timing_out": "timing.json"
+}
