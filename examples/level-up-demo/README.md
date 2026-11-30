@@ -1,12 +1,23 @@
 # Level-Up demo
 
 A 12-second, 1080×1920 preview of the **Level-Up** template's game HUD over four
-placeholder scenes. It needs only Node 22.19+ and FFmpeg: no Edits app, no media files,
+code-drawn illustrations (party backdrop, gear, candle, stadium). It needs only Node 22.19+ and FFmpeg: no Edits app, no media files,
 no accounts.
 
 ```bash
 npx hyperframes@latest render -o renders/demo.mp4
 ```
+
+## The two layers
+
+The same composition also renders as the two layers a real reel uses:
+
+```bash
+npx hyperframes@latest render -c plain.html -o renders/scenes.mp4                  # what your clips would be
+npx hyperframes@latest render -c hud-only.html -o renders/hud.mov --format mov     # the transparent HUD overlay
+```
+
+In a real reel, Edits holds your clips and `hud.mov` goes on top as one overlay clip.
 
 ## Make it yours
 

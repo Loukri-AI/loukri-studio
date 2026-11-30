@@ -2,144 +2,176 @@
   <img src="assets/hero.png" alt="Loukri AI Studio: raw phone footage in, a beat-synced, verified reel out" width="100%" />
 </p>
 
+<h3 align="center">Your clips in. A scroll-stopping Instagram Reel out.</h3>
+
 <p align="center">
-  <b>Claude Code plugins that turn raw phone footage into finished Instagram Reels.</b><br/>
-  Works with <b>Edits by Instagram</b> · Animated overlays with <b>Hyperframes</b> · Every export checked with <b>FFmpeg</b>
+  Loukri AI Studio is a set of <b>Claude Code</b> plugins that edit Reels for you inside<br/>
+  <b>Edits by Instagram</b>, add motion graphics with <b>Hyperframes</b>, and check every frame before you post.
 </p>
 
 <p align="center">
-  <a href="#quick-start-10-minutes">Quick start</a> ·
-  <a href="#how-to-use-it">How to use it</a> ·
-  <a href="#folder-layout">Folder layout</a> ·
-  <a href="#try-the-demo-no-edits-needed">Demo</a> ·
-  <a href="#faq">FAQ</a>
+  <a href="https://edits.instagram.com/desktop/"><img alt="Works with Edits for Mac" src="https://img.shields.io/badge/works%20with-Edits%20for%20Mac-ffd60a?style=for-the-badge&labelColor=111111"></a>
+  <a href="https://claude.com/claude-code"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-e11d2e?style=for-the-badge&labelColor=111111"></a>
+  <a href="LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-555?style=for-the-badge&labelColor=111111"></a>
+</p>
+
+<p align="center">
+  <a href="#-start-here-edits--claude-10-minutes">Start here</a> ·
+  <a href="#-make-your-first-reel">First reel</a> ·
+  <a href="#-edits-only-vs-edits--hyperframes">Edits vs Hyperframes</a> ·
+  <a href="#-folder-layout">Folders</a> ·
+  <a href="#-example-prompts">Examples</a> ·
+  <a href="#-faq">FAQ</a>
 </p>
 
 ---
 
-## What it does
+## ✨ What you get
 
-You drop your clips in a folder and tell Claude what you want. Loukri AI Studio:
+<table>
+<tr>
+<td width="36%" align="center"><img src="assets/demo.gif" alt="Level-Up template demo" width="270" /></td>
+<td>
 
-- **Watches your footage:** frame strips of every clip, and it skips any part where someone is talking.
-- **Listens to the song:** maps its loud hits so the big moment lands on the beat.
-- **Builds the edit in the Edits app:** cuts, slow-mo, freeze frames, text behind the subject, licensed music, sound effects, 4K export.
-- **Adds motion graphics:** game HUDs, loading bars, item cards, end cards, rendered with Hyperframes as a transparent 4K layer you can still move in Edits.
-- **Checks every export** before you see it: contact sheets, key frames, audio present.
-- **Writes the post:** caption, the 5 best hashtags, and a posting checklist.
+**Tell Claude what you want, in plain words.** It does the editor's job:
 
-<p align="center">
-  <img src="assets/demo.gif" alt="Level-up HUD demo" width="270" />
-  &nbsp;&nbsp;
-  <img src="assets/frame1.jpg" alt="Freeze frame with LEVEL 9" width="270" />
-</p>
-<p align="center"><sub>The "Level Up" template's HUD over placeholder clips. Your clips go where it says "YOUR CLIP".</sub></p>
+- 🎞 **Picks the best moments** from your clips and skips anything where someone is talking.
+- 🎵 **Cuts on the beat**: it maps the song so the big moment lands on the drop.
+- ✂️ **Builds the edit in Edits**: cuts, slow-mo, freeze frames, text behind the subject, licensed music, sound effects.
+- 🎮 **Adds motion graphics**: game HUDs, progress bars, item cards and end cards, rendered in 4K with Hyperframes.
+- ✅ **Checks every export** before you see it: key frames, faces not covered, audio present.
+- 📝 **Writes the post**: caption, the 5 best hashtags, and a posting checklist.
 
-<p align="center">
-  <img src="assets/pipeline.png" alt="Brief, survey, map song, build, overlay, verify, deliver" width="100%" />
-</p>
+You keep full control: everything lands as a normal **Edits project** you can open and tweak by hand.
 
-## Divisions
+</td>
+</tr>
+</table>
 
-| Division | Plugin | Status |
-|---|---|---|
-| 🎬 **Reels** | `reels` | **v0.1, available now** |
-| 🖼 Thumbnails | `thumbnails` | planned |
-| 📣 Ads | `ads` | planned |
+<p align="center"><img src="assets/pipeline.png" alt="Brief, survey, map song, build, overlay, verify, deliver" width="100%" /></p>
 
 ---
 
-## Quick start (10 minutes)
+## 🚀 Start here: Edits + Claude (10 minutes)
 
-### What you need
-- A **Mac** with **[Claude Code](https://claude.com/claude-code)**
-- **Edits by Instagram** installed, with its automation (MCP) server switched on
-- **FFmpeg**, **Node 22.19+**, **Python 3.9+**: `brew install ffmpeg node python`
+**Recommended for everyone starting with Instagram Reels.** Edits is Instagram's own free editor:
+it has the licensed music library, posts straight to Instagram, and exports 4K with no watermark.
+Loukri AI Studio drives it for you.
 
-### 1. Install the plugin
-In your terminal:
+<p align="center"><img src="assets/setup.png" alt="Connect the Edits app to Claude in 3 steps" width="100%" /></p>
+
+### 1. Install the tools
+
+| You need | How |
+|---|---|
+| A Mac with Apple silicon (M1 or later) | Edits for desktop is Mac-only |
+| **Edits for Mac** (free) | Download from **[edits.instagram.com/desktop](https://edits.instagram.com/desktop/)** → *Get Edits for Mac*, then sign in with Instagram |
+| **Claude Code** | [claude.com/claude-code](https://claude.com/claude-code) |
+| FFmpeg, Node 22.19+, Python 3 | `brew install ffmpeg node python` |
+
+### 2. Connect Edits to Claude
+1. Open **Edits** → **Settings** → **Automation**.
+2. Switch on **Enable Automation Server**.
+3. Use the copy button on the same tab (*"Add Edits to Claude Code"*), paste the command into **Terminal** and press Enter.
+   It looks like `claude mcp add --transport http --scope user edits …` and already contains your access token.
+
+> 🔒 Keep the access token private. Anyone with it can edit your projects while the server is on.
+> Never paste it into a chat or commit it to a repo.
+
+### 3. Install Loukri AI Studio
 ```bash
 claude plugin marketplace add Loukri-AI/loukri-studio
 claude plugin install reels@loukri-studio
 ```
 
-### 2. Connect the Edits app to Claude
-Open **Edits**, turn on its automation server, and copy the token it shows. Then, in your own terminal (don't paste the token into a chat):
-```bash
-claude mcp add --transport http edits http://127.0.0.1:19501/mcp \
-  --header "Authorization: Bearer <your-edits-token>"
-```
-
-### 3. Run the setup
-Start Claude Code and type:
+### 4. Run the setup
+Open Claude Code in any folder and type:
 ```
 /reels:start
 ```
 It checks your tools, confirms Edits is connected, installs Hyperframes, creates your
-`~/Movies/LoukriStudio/` folder, asks three questions about your style, and makes a first
-15-second reel with you.
+`~/Movies/LoukriStudio/` folder, asks three questions about your style, and makes your first reel with you.
 
 ---
 
-## How to use it
+## 🎬 Make your first reel
 
-Talk to Claude in plain words. The `reels` skill kicks in on its own when you ask for a reel.
-
-```text
-Make a reel from ~/Movies/LoukriStudio/beach-day/input/clips.
-Song: something upbeat from the Edits library. Keep it under 20 seconds.
-```
-
-```text
-Level-up reel: she puts on shades, takes the bottle, the racket, then blows the candle.
-Song: Hall of Fame. Add the game HUD and give me the 4K.
-```
-
-```text
-Copy the editing style of this reel: https://www.instagram.com/reel/...
-```
-
-```text
-Write the post for it.
-```
-
-Claude shows you a **cut plan** (which clip, which seconds, which beat) before building, and a
-**preview** after every version. Say what to change ("hold the last shot longer", "the text covers
-her face") and it fixes it. Your feedback is remembered for next time.
+1. **Make a folder** for the reel and drop your clips in:
+   ```text
+   ~/Movies/LoukriStudio/my-first-reel/input/clips/
+   ```
+2. **Ask Claude**:
+   ```text
+   Make a 15-second reel from ~/Movies/LoukriStudio/my-first-reel.
+   Upbeat song from the Edits library, slow-mo on the best moment.
+   ```
+3. Claude shows you a **cut plan** (clip, seconds, beat) and builds it in Edits.
+4. You get a **preview**. Say what to change ("hold the last shot longer", "the text covers my face") and it fixes it.
+5. The 4K master and your post land in `output/`. Post it **from Edits**, so the song stays linked.
 
 ---
 
-## Folder layout
+## 🆚 Edits only vs Edits + Hyperframes
 
-One folder per reel, inside `~/Movies/LoukriStudio/` (the Edits app can read from `~/Movies`):
+<p align="center"><img src="assets/compare.png" alt="Same project with and without the Hyperframes overlay" width="100%" /></p>
+
+| | **Edits only** | **Edits + Hyperframes** |
+|---|---|---|
+| Good for | Everyday reels, vlogs, quick posts | "Wow" reels: birthdays, sports, launches, glow-ups |
+| What it adds | Cuts, music, transitions, slow-mo, Edits text, cutouts | Everything on the left, **plus** animated HUDs, progress bars, item cards, kinetic titles, end cards |
+| How | Claude edits your project through the Edits automation server | [Hyperframes](https://github.com/heygen-com/hyperframes) renders the graphics as a **transparent 4K layer**; Claude drops it on top in Edits |
+| Extra setup | none | Node 22.19+ and FFmpeg (installed by `/reels:start`) |
+| Still editable in Edits? | ✅ | ✅ The overlay is one clip you can move, trim or delete |
+
+You don't have to choose up front. Ask for the plain reel first, then say *"add the game HUD"*.
+
+---
+
+## 📁 Folder layout
+
+One folder per reel inside `~/Movies/LoukriStudio/`. Edits can read from `~/Movies`, which keeps imports simple.
 
 ```text
 ~/Movies/LoukriStudio/
-└── beach-day/                    ← one folder per reel
-    ├── input/
-    │   ├── clips/                ← raw videos and photos straight from your phone
+└── my-first-reel/
+    ├── input/                    ← YOU put things here
+    │   ├── clips/                ← raw videos and photos from your phone
     │   ├── reference.txt         ← optional: link to a reel whose style you like
     │   └── brief.md              ← optional: song, names, theme, words to avoid
-    ├── work/                     ← Claude's working files (you can ignore these)
+    ├── work/                     ← Claude's working files (safe to ignore)
     │   ├── strips/               ← frame strips of every clip
     │   ├── spec.json             ← the cut plan
     │   └── hud/                  ← the Hyperframes overlay project
-    └── output/
-        ├── beach-day_4K.mp4      ← the master to post
-        ├── beach-day_preview.mp4 ← small copy for your phone
-        ├── checks/               ← contact sheets Claude reviewed
+    └── output/                   ← YOU take things from here
+        ├── my-first-reel_4K.mp4
+        ├── my-first-reel_preview.mp4
+        ├── checks/               ← the contact sheets Claude reviewed
         └── post.md               ← caption + hashtags
 ```
 
-You only ever touch `input/` and `output/`. The editable project also lives in the **Edits app**,
-named after the folder, so you can open it and tweak anything by hand.
+The matching **Edits project** is named after the folder, so you can always open it in Edits and edit by hand.
 
 ---
 
-## Try the demo (no Edits needed)
+## 💬 Example prompts
 
-The demo renders the Level-Up HUD over placeholder scenes using only Hyperframes, so you can
-see it work before connecting anything:
+The `reels` skill turns on by itself whenever you ask for a reel. Just talk:
+
+| You say | What happens |
+|---|---|
+| `Make a reel from ~/Movies/LoukriStudio/beach-day` | Survey, cut plan, edit in Edits, preview |
+| `Copy the editing style of this reel: https://www.instagram.com/reel/…` | Matches its pacing, transitions and text style (not its words) |
+| `Level-up reel: shades, bottle, racket, then she blows the candle. Song: Hall of Fame.` | Builds the Level-Up template, with the big moment on the chorus |
+| `Add the game HUD and give me the 4K` | Renders the Hyperframes overlay and exports 4K |
+| `The text is covering her face` / `hold the last shot longer` | Fixes it and re-checks every frame |
+| `Write the post` | Caption plus the 5 best hashtags (Instagram's limit) and a posting checklist |
+
+---
+
+## 🧪 Try the demo (no Edits needed)
+
+See the Hyperframes graphics work before connecting anything. This renders the Level-Up HUD over
+four illustrated scenes, with no media files and no accounts:
 
 ```bash
 git clone https://github.com/Loukri-AI/loukri-studio
@@ -147,24 +179,27 @@ cd loukri-studio/examples/level-up-demo
 npx hyperframes@latest render -o renders/demo.mp4
 ```
 
-Open `renders/demo.mp4`. To make it yours, change the `CONFIG` block in `index.html`
-(name, levels, items, timings) and render again. See
-[`examples/level-up-demo/README.md`](examples/level-up-demo/README.md).
+Change the `CONFIG` block in `index.html` (name, levels, items, timings) and render again.
+More in [`examples/level-up-demo`](examples/level-up-demo/README.md).
 
 ---
 
-## What's inside
+## 🧩 What's inside
+
+<details>
+<summary><b>Repo structure</b></summary>
 
 ```text
-plugins/reels/
+.claude-plugin/marketplace.json       the Loukri AI Studio marketplace
+plugins/reels/                        🎬 Reels division
 ├── commands/start.md                 /reels:start onboarding
 └── skills/reels/
     ├── SKILL.md                      the workflow Claude follows
     ├── references/
     │   ├── taste.md                  editing rules learned from real client feedback
-    │   ├── edits-recipes.md          Edits app calls that work (music, cutouts, overlays, export)
-    │   ├── hyperframes.md            rendering overlays + where they may sit on screen
-    │   └── post.md                   caption, the 5-hashtag rule, reach checklist
+    │   ├── edits-recipes.md          Edits automation calls that work
+    │   ├── hyperframes.md            rendering overlays + safe screen areas
+    │   └── post.md                   caption, 5-hashtag rule, reach checklist
     ├── scripts/
     │   ├── edits_mcp.py              Edits connector (reads your token from your Claude config)
     │   ├── scan_footage.py           frame strips + voice-band scan per clip
@@ -174,41 +209,57 @@ plugins/reels/
     │   ├── verify_export.sh          contact sheet, snapshots, audio check
     │   └── deliver.sh                phone preview + iCloud copy
     └── templates/level-up/           example spec + the 4K game-HUD composition
+examples/level-up-demo/               the no-Edits demo above
+assets/                               README images (+ src/ HTML they're rendered from)
 ```
+</details>
 
-## Roadmap
+<details>
+<summary><b>The editing rules it follows</b> (from <code>taste.md</code>)</summary>
 
-1. **Now:** Reels with the Edits app. Level-Up template, game HUD, verification, posting help.
-2. **Next:** more Reels templates (meme format, "POV" walk reel, party montage) and a
-   **no-Edits mode** that cuts and renders the whole reel with Hyperframes + FFmpeg, for
-   Windows and Linux users too.
-3. **Later:** Thumbnails and Ads divisions.
-
-## FAQ
-
-**Do I need Edits?** For full reels today, yes: Edits does the cutting, licensed music and 4K export.
-The overlay demo runs without it, and a no-Edits mode is next on the roadmap.
-
-**Does it work on Windows?** Not yet: the Edits connection is Mac-only. The no-Edits mode will be.
-
-**Is my Edits token safe?** It stays in your own Claude config (`~/.claude.json`). Nothing in this
-repo contains or sends it anywhere except your local Edits app.
-
-**Does it use paid AI?** No. Optional AI hero shots (e.g. Higgsfield) only run if you ask, and
-Claude tells you the price first.
-
-**What about music rights?** Songs come from your own Edits library and stay attached when you post
-from Edits. No music is shipped here.
-
-## Credits
-
-- [Hyperframes](https://github.com/heygen-com/hyperframes) by HeyGen (Apache-2.0), installed on demand.
-- [GSAP](https://gsap.com) for overlay animation, [Bungee](https://fonts.google.com/specimen/Bungee) and Rajdhani fonts via Google Fonts.
-- Edits is a trademark of Instagram (Meta). Loukri AI Studio is an independent project that works with it.
+- Cut to the action, no waiting; once the item is on, hold it in 0.5x slow-mo.
+- Big moment order: pause → the action happens → *then* the confetti.
+- Nothing over faces or bodies; clear the screen for the emotional peak.
+- One font, one colour, one line of text; no emoji icon rows.
+- No white-flash transitions; music ends exactly with the video.
+- 4K masters, always.
+</details>
 
 ---
 
+## 🗺 Roadmap
+
+| | |
+|---|---|
+| ✅ **Now** | Reels with Edits · Level-Up template · game HUD · verification · posting help |
+| 🔜 **Next** | More Reels templates (meme format, POV walk, party montage) · **no-Edits mode** (whole reel with Hyperframes + FFmpeg, also for Windows/Linux) |
+| 🧭 **Later** | 🖼 Thumbnails division · 📣 Ads division |
+
+---
+
+## ❓ FAQ
+
+**Is Edits free?** Yes. Edits for Mac is a free download from [edits.instagram.com/desktop](https://edits.instagram.com/desktop/) and needs an Instagram account.
+
+**Windows or Intel Mac?** Edits for desktop needs a Mac with Apple silicon. The coming no-Edits mode will run anywhere Node and FFmpeg do.
+
+**Where is my token stored?** In your own Claude Code config, put there by the command Edits gives you. This repo never contains or sends it.
+
+**Does it cost anything to run?** No. Optional AI hero shots (e.g. Higgsfield) only run if you ask, and Claude shows the price first.
+
+**Music rights?** Songs come from the Edits library in your own account and stay attached when you post from Edits. No music is shipped here.
+
+---
+
+## 🙏 Credits
+
+- [Hyperframes](https://github.com/heygen-com/hyperframes) by HeyGen (Apache-2.0), installed on demand.
+- [GSAP](https://gsap.com), [Bungee](https://fonts.google.com/specimen/Bungee) and Rajdhani fonts.
+- Edits is a trademark of Instagram (Meta). Loukri AI Studio is an independent project that works with it and is not affiliated with Meta.
+
 <p align="center">
+  <br/>
   <img src="assets/loukri-ai-badge.png" alt="Loukri AI" width="64" /><br/>
-  <b>Made by <a href="https://loukriai.com">Loukri AI</a></b> · Apache-2.0
+  <b>Made by <a href="https://loukriai.com">Loukri AI</a></b><br/>
+  <sub>Apache-2.0 · Issues and ideas welcome</sub>
 </p>
