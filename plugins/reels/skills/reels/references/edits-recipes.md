@@ -18,7 +18,8 @@ call('setVolume', id=clip, volume=0); call('setSpeed', id=clip, speed=0.5)
 - Find: `call('listMusicTracks', query='Hall of Fame')` → `audioAssetId`, `highlights`.
 - Add at 0: `call('seek', seconds=0); m = call('addSongToComposition', audioAssetId=ID)['id']`
 - Start later in the song: `call('trim', id=m, side='left', deltaSeconds=start); call('move', id=m, toSeconds=0)`
-- **Always** trim the right edge to the video end. Longer music means no audio stream in the export.
+- **Always** end the music 0.05 s *before* the video end. Longer music means no audio stream in the export, and music exactly as long as the video exports **silent** (only sound effects survive). Check loudness at a few points after every export.
+- Edits can only export under `~/Movies` (its sandbox). Exports to `/tmp` fail with a permission error.
 - Loudness map: `scripts/song_map.py`. Known maps:
   - Feeling Good (Michael Bublé, 1676881169062625) from 0 s: horn stabs at 2.0 / 5.75 / 11.0 / **14.25** / 20.0, a pause at 23.75.
   - Hall of Fame (The Script, 1607998330300516) from 1.5 s: chorus hit at **20.0**.

@@ -90,7 +90,8 @@ if spec.get('finale'):
         {'time': 0, 'x': 0.5, 'y': 0.5, 'scale': 1.08, 'rotationDegrees': 0},
         {'time': round(std - 0.05, 3), 'x': 0.5, 'y': 0.5, 'scale': 1.0, 'rotationDegrees': 0}])), 'finale zoom out')
 
-# music: the big hit sits on UNLOCK; trimmed to the video or Edits drops the audio
+# music: the big hit sits on UNLOCK; it must END BEFORE the video (a frame or two short):
+# longer music drops the audio stream, and music exactly as long as the video exports silent
 call('seek', seconds=0)
 song = spec['song']
 music = ok(call('addSongToComposition', audioAssetId=song['id']), 'song')['id']
@@ -98,7 +99,7 @@ if song.get('start'):
     ok(call('trim', id=music, side='left', deltaSeconds=song['start']), 'song in')
 call('move', id=music, toSeconds=0)
 mus = [e for e in call('elements', limit=300)['elements'] if e['id'] == music][0]
-ok(call('trim', id=music, side='right', deltaSeconds=mus['endTime'] - vid_end), 'music fit')
+ok(call('trim', id=music, side='right', deltaSeconds=mus['endTime'] - vid_end + 0.05), 'music fit')
 
 SFX = spec.get('sfx', {})
 steps = [clips[made[k]]['startTime'] for k in item_starts] + [clips[made[blow_idx]]['startTime']]

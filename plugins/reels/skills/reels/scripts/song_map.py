@@ -39,7 +39,8 @@ def main():
     if a.start:
         call('trim', id=m, side='left', deltaSeconds=a.start); call('move', id=m, toSeconds=0)
 
-    tmp = tempfile.mkdtemp()
+    # Edits can only write under ~/Movies (its sandbox), not the system temp folder
+    tmp = tempfile.mkdtemp(prefix='.song_probe_', dir=os.path.expanduser('~/Movies'))
     parts, t = [], a.start
     while t < a.to:
         el = [e for e in call('elements', limit=50)['elements'] if e['id'] == m][0]
@@ -47,7 +48,12 @@ def main():
             call('trim', id=m, side='right', deltaSeconds=el['endTime'] - win)
         out = os.path.join(tmp, f'p{len(parts)}.mp4')
         call('export', path=out)
-        while call('exportStatus').get('state') not in ('complete', 'failed', 'error'):
+        while True:
+            st = call('exportStatus').get('state', '')
+            if st == 'complete':
+                break
+            if st.startswith(('failed', 'error')):
+                raise SystemExit(f'export failed: {st}')
             time.sleep(3)
         parts.append(out)
         t += win
