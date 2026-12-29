@@ -41,6 +41,7 @@
 - 🎮 **Adds motion graphics**: game HUDs, progress bars, item cards and end cards, rendered in 4K with Hyperframes.
 - ✅ **Checks every export** before you see it: key frames, faces not covered, audio present.
 - 📝 **Writes the post**: caption, the 5 best hashtags, and a posting checklist.
+- 📈 **Learns from your insights**: it shows what was on screen when people left, and uses that in the next edit.
 
 You keep full control: everything lands as a normal **Edits project** you can open and tweak by hand.
 
@@ -122,8 +123,9 @@ Every step is one command. You can also just describe what you want, and the `re
 | `/reels:check` | Frame-by-frame check: audio, text, faces, flashes, beat | `/reels:check beach-day` |
 | `/reels:deliver` | 4K master + phone preview (+ iCloud copy) | `/reels:deliver beach-day` |
 | `/reels:post` | Instagram post: 3 captions, **5 hashtags researched live**, cover frame, who to tag, checklist | `/reels:post beach-day travel` |
+| `/reels:insights` | Your insight screenshots → where people leave, what they saw then, what to change | `/reels:insights beach-day` |
 
-A typical run: `/reels:new` → drop clips → `/reels:make` → tweak by chatting → `/reels:hud` (optional) → `/reels:deliver` → `/reels:post`.
+A typical run: `/reels:new` → drop clips → `/reels:make` → tweak by chatting → `/reels:hud` (optional) → `/reels:deliver` → `/reels:post` → a day or two later `/reels:insights`.
 
 ---
 
@@ -300,6 +302,28 @@ output/cover.jpg (frame at 0:07.4, the jump)
 ```
 </details>
 
+<details open>
+<summary><b>📈 <code>/reels:insights &lt;name&gt; [screenshots]</code>: learn from your viewers</b></summary>
+
+**When:** a day or two after posting. Take two screenshots of the reel's insights: *What impacts your views*, and *How long people watched your reel* with the whole graph visible.
+**What it does:**
+- **Reads the watch graph** from the screenshot, second by second.
+- **Puts it next to your video**, so you see what was on screen when people left, and what made them stay.
+- **Explains the numbers** in plain words, with the official meaning and what is normal. For example: skip rate is only about the first 3 seconds.
+- **Suggests one to three changes**, each with its second.
+- **Remembers the lesson** in `insights/lessons.md`. The next `/reels:make` reads it.
+
+<p align="center"><img src="assets/insights.jpg" alt="One picture per second with how many viewers were still there. At seconds 6 and 7 the numbers turn red: people leave" width="80%" /></p>
+<p align="center"><sub>Made-up numbers on the drawn demo reel. Under every second: how many viewers are still there, and how many of them leave before the next one. Here people leave while the candle is on screen: that shot is held too long.</sub></p>
+
+**Examples:**
+```text
+/reels:insights beach-day
+/reels:insights beach-day why do people leave after 5 seconds?
+```
+**You get:** `map.jpg` (the sheet above) and a short plan. The files are saved only on your Mac, never in this repo. Claude reads them to answer you, like anything else you show it.
+</details>
+
 ---
 
 ## 🆚 Edits only vs Edits + Hyperframes
@@ -324,6 +348,9 @@ One folder per reel inside `~/Movies/LoukriStudio/`. Edits can read from `~/Movi
 
 ```text
 ~/Movies/LoukriStudio/
+├── insights/                     ← what your viewers taught you (never in this repo)
+│   ├── lessons.md                ← read before every new edit
+│   └── my-first-reel/            ← screenshots, numbers, map.jpg
 └── my-first-reel/
     ├── input/                    ← YOU put things here
     │   ├── clips/                ← raw videos and photos from your phone
@@ -356,6 +383,7 @@ The `reels` skill turns on by itself whenever you ask for a reel. Just talk:
 | `Add the game HUD and give me the 4K` | Renders the Hyperframes overlay and exports 4K |
 | `The text is covering her face` / `hold the last shot longer` | Fixes it and re-checks every frame |
 | `Write the post` | Caption plus the 5 best hashtags (Instagram's limit) and a posting checklist |
+| `Here are my insights. Why do people leave?` | Finds the seconds that lose people and what to change |
 
 ---
 
@@ -383,7 +411,14 @@ More in [`examples/level-up-demo`](examples/level-up-demo/README.md).
 ```text
 .claude-plugin/marketplace.json       the Loukri AI Studio marketplace
 plugins/reels/                        🎬 Reels division
-├── commands/                         /reels:start · new · make · hud · check · deliver · post
+├── commands/                         /reels:start · new · make · hud · check · deliver · post · insights
+├── skills/reel-insights/             📈 from insight screenshots to edits
+│   ├── SKILL.md
+│   ├── references/reading-insights.md    what each number means, with sources
+│   └── scripts/
+│       ├── watch_curve.py            reads the watch graph from a screenshot
+│       ├── watch_map.py              one picture per second + who was still watching
+│       └── selftest.py               checks both on made-up data
 └── skills/reels/
     ├── SKILL.md                      the workflow Claude follows
     ├── references/
@@ -418,11 +453,35 @@ assets/                               README images (+ src/ HTML they're rendere
 
 ---
 
+## 🛠 Make it yours
+
+The editing rules here are a starting point, not a law. Fork the repo and change what you like:
+
+| To change | Edit |
+|---|---|
+| Editing taste: pacing, text, effects | `plugins/reels/skills/reels/references/taste.md` |
+| Captions and hashtags | `plugins/reels/skills/reels/references/post.md` |
+| How insights are read | `plugins/reels/skills/reel-insights/references/reading-insights.md` |
+| What a command does | `plugins/reels/commands/<command>.md` |
+| Add a skill | a new folder with a `SKILL.md` in `plugins/reels/skills/` |
+
+Check your copy, then try it:
+```bash
+claude plugin validate plugins/reels
+python3 plugins/reels/skills/reel-insights/scripts/selftest.py
+claude --plugin-dir plugins/reels
+```
+The last line starts Claude Code with your copy, for that session only. If you installed the plugin from GitHub, your copy takes its place until you quit.
+
+Pull requests are welcome. Keep personal things out of them: names, faces, clips, songs, insight numbers and tokens. Those belong in `~/Movies/LoukriStudio/` on your own Mac.
+
+---
+
 ## 🗺 Roadmap
 
 | | |
 |---|---|
-| ✅ **Now** | Reels with Edits · Level-Up template · game HUD · verification · posting help |
+| ✅ **Now** | Reels with Edits · Level-Up template · game HUD · verification · posting help · insights |
 | 🔜 **Next** | More Reels templates (meme format, POV walk, party montage) · **no-Edits mode** (whole reel with Hyperframes + FFmpeg, also for Windows/Linux) |
 | 🧭 **Later** | 🖼 Thumbnails division · 📣 Ads division |
 

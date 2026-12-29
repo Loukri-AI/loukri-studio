@@ -10,7 +10,7 @@
     {
       "name": "reels",
       "source": "./plugins/reels",
-      "description": "Turn raw phone footage into beat-synced, checked short-form reels with Claude: Edits app automation, Hyperframes overlays, FFmpeg verification."
+      "description": "Turn raw phone footage into beat-synced, checked short-form reels with Claude: Edits app automation, Hyperframes overlays, FFmpeg verification, and lessons from your Instagram insights."
     }
   ]
 }

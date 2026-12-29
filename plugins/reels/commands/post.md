@@ -11,5 +11,6 @@ Write the Instagram post for `$ARGUMENTS`. Use the skill's `references/post.md`.
 4. **Cover frame.** Pick the strongest frame (the reveal or freeze) and save it as `output/cover.jpg` with ffmpeg. Say the timestamp.
 5. **Who to tag.** Brands visible on screen, the song's artist, a club, coach or venue; suggest one **collaborator** account so the reel reaches their followers.
 6. **Posting checklist:** post from Edits' share-to-Instagram so the song stays linked, use the cover, post when the audience is online, share to Stories, reply to comments in the first hour, and cross-post to Shorts and TikTok. For those two, add a longer list of 8–10 tags.
+7. **Afterwards.** Suggest `/reels:insights <name>` a day or two after posting.
 
 Format `post.md` with sections: Captions · Hashtags (Instagram, 5) · Hashtags (TikTok/Shorts) · Cover · Tag & collab · Checklist.

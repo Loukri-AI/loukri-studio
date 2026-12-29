@@ -32,7 +32,7 @@ project after the folder. Never write into `input/`.
 
 ## Workflow
 
-1. **Brief.** Ask only what you can't see: the reference reel (style only, unless they say "don't change the concept"), the song, the person's name/age/theme, where it will be posted. Read `references/taste.md` before planning.
+1. **Brief.** Ask only what you can't see: the reference reel (style only, unless they say "don't change the concept"), the song, the person's name/age/theme, where it will be posted. Read `references/taste.md` before planning, and `~/Movies/LoukriStudio/insights/lessons.md` if it exists (what this user's viewers stay for and leave at, kept by the `reel-insights` skill).
 2. **Survey.** `python3 scripts/scan_footage.py input/clips --out work/strips` and read every strip. Note for each clip: what action happens, where it starts and ends, talking windows (never use them), who is in frame, 60 fps or not.
 3. **Map the song.** `python3 scripts/song_map.py <audioAssetId> --video <any clip>`. Put the biggest moment on the biggest hit.
 4. **Plan the cut** as a table (time, clip, source in/out, speed, transition, why) and show it before building when the user is around.
